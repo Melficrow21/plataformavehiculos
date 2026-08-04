@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: vehiculos-rd-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/vehiculos_rd
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+jwt:
+  # Clave secreta usada para firmar los tokens (HMAC-SHA256, minimo 256 bits / 32 caracteres).
+  # En produccion SIEMPRE se debe sobreescribir via variable de entorno JWT_SECRET.
+  secret: ${JWT_SECRET:cambia-esta-clave-en-produccion-minimo-32-caracteres}
+  # Duracion del access token en milisegundos (24 horas por defecto).
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+# Variables de entorno esperadas en produccion:
+# DB_USERNAME, DB_PASSWORD, JWT_SECRET, STORAGE_BUCKET, STORAGE_ACCESS_KEY, STORAGE_SECRET_KEY
