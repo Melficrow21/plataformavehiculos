@@ -1,6 +1,9 @@
 package com.vehiculosrd.config;
 
 import com.vehiculosrd.auth.exception.EmailYaRegistradoException;
+import com.vehiculosrd.vehiculos.exception.AccesoDenegadoException;
+import com.vehiculosrd.vehiculos.exception.EstadoNoPermitidoException;
+import com.vehiculosrd.vehiculos.exception.VehiculoNoEncontradoException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -19,6 +22,21 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(EmailYaRegistradoException.class)
     public ResponseEntity<Map<String, Object>> manejarEmailDuplicado(EmailYaRegistradoException ex) {
         return construirRespuesta(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
+    @ExceptionHandler(VehiculoNoEncontradoException.class)
+    public ResponseEntity<Map<String, Object>> manejarVehiculoNoEncontrado(VehiculoNoEncontradoException ex) {
+        return construirRespuesta(HttpStatus.NOT_FOUND, ex.getMessage());
+    }
+
+    @ExceptionHandler(AccesoDenegadoException.class)
+    public ResponseEntity<Map<String, Object>> manejarAccesoDenegado(AccesoDenegadoException ex) {
+        return construirRespuesta(HttpStatus.FORBIDDEN, ex.getMessage());
+    }
+
+    @ExceptionHandler(EstadoNoPermitidoException.class)
+    public ResponseEntity<Map<String, Object>> manejarEstadoNoPermitido(EstadoNoPermitidoException ex) {
+        return construirRespuesta(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
 
     @ExceptionHandler(BadCredentialsException.class)
