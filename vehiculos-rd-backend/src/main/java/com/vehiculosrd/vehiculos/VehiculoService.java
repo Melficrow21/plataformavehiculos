@@ -36,11 +36,18 @@ public class VehiculoService {
         this.usuarioRepository = usuarioRepository;
     }
 
-    public Page<VehiculoResponse> listar(VehiculoFiltro filtro, Pageable pageable) {
-        return vehiculoRepository
-                .findAll(VehiculoSpecifications.deCatalogoPublico(filtro), pageable)
-                .map(VehiculoResponse::desde);
-    }
+public Page<VehiculoResponse> listar(VehiculoFiltro filtro, Pageable pageable) {
+    return vehiculoRepository
+            .findAll(VehiculoSpecifications.deCatalogoPublico(filtro), pageable)
+            .map(VehiculoResponse::desde);
+}
+
+public Page<VehiculoResponse> listarMios(UserDetails principal, Pageable pageable) {
+    Usuario usuario = resolverUsuarioActual(principal);
+
+    return vehiculoRepository.findByUsuarioId(usuario.getId(), pageable)
+            .map(VehiculoResponse::desde);
+}
 
     /**
      * El detalle es publico solo si el vehiculo esta DISPONIBLE. Si esta en

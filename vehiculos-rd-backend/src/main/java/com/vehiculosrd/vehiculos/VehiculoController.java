@@ -26,6 +26,14 @@ public class VehiculoController {
         this.vehiculoService = vehiculoService;
     }
 
+// GET /api/vehiculos/mios -> publicaciones del usuario autenticado
+@GetMapping("/mios")
+public Page<VehiculoResponse> listarMios(
+        @AuthenticationPrincipal UserDetails principal,
+        @PageableDefault(size = 20, sort = "fechaCreacion") Pageable pageable
+) {
+    return vehiculoService.listarMios(principal, pageable);
+}
     // GET /api/vehiculos -> catalogo publico, solo publicaciones DISPONIBLE, con filtros opcionales
     @GetMapping
     public Page<VehiculoResponse> listar(

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehículos RD | Compra y venta</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container nav">
+            <a href="/" class="logo">VEHÍCULOS <span>RD</span></a>
+            <nav>
+                <a href="#catalogo">Catálogo</a>
+                <button id="btnLogin" class="btn btn-outline">Iniciar sesión</button>
+                <button id="btnRegistro" class="btn btn-primary">Registrarse</button>
+                <button id="btnLogout" class="btn btn-outline hidden">Cerrar sesión</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">COMPRA Y VENDE CON CONFIANZA</p>
+                <h1>Encuentra tu próximo vehículo en República Dominicana</h1>
+                <p>Explora publicaciones y encuentra el vehículo que buscas.</p>
+                <a href="#catalogo" class="btn btn-primary">Ver vehículos</a>
+            </div>
+        </section>
+
+        <section id="authSection" class="panel hidden">
+            <h2 id="authTitle">Iniciar sesión</h2>
+            <form id="authForm">
+                <div id="nombreGroup" class="form-group hidden">
+                    <label for="nombre">Nombre completo</label>
+                    <input id="nombre" name="nombre" maxlength="120">
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input id="email" name="email" type="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input id="password" name="password" type="password" required>
+                </div>
+                <div id="telefonoGroup" class="form-group hidden">
+                    <label for="telefono">Teléfono</label>
+                    <input id="telefono" name="telefono">
+                </div>
+                <button type="submit" class="btn btn-primary">Continuar</button>
+                <button type="button" id="btnCancelAuth" class="btn btn-outline">Cancelar</button>
+            </form>
+            <p id="authMessage" class="message"></p>
+        </section>
+
+        <section id="userSection" class="panel hidden">
+            <h2 id="welcomeMessage">Mi cuenta</h2>
+            <p>Desde aquí puedes publicar y administrar tus vehículos.</p>
+        </section>
+
+        <section id="vehicleSection" class="panel hidden">
+            <h2 id="vehicleFormTitle">Publicar vehículo</h2>
+            <form id="vehicleForm">
+                <input type="hidden" id="vehicleId">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="marca">Marca *</label>
+                        <input id="marca" maxlength="60" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modelo">Modelo *</label>
+                        <input id="modelo" maxlength="60" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="anio">Año *</label>
+                        <input id="anio" type="number" min="1950" max="2100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="kilometraje">Kilometraje *</label>
+                        <input id="kilometraje" type="number" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="precio">Precio (RD$) *</label>
+                        <input id="precio" type="number" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="provincia">Provincia *</label>
+                        <select id="provincia" required>
+                            <option value="">Selecciona una provincia</option>
+                            <option>AZUA</option>
+                            <option>BAHORUCO</option>
+                            <option>BARAHONA</option>
+                            <option>DAJABON</option>
+                            <option>DISTRITO_NACIONAL</option>
+                            <option>DUARTE</option>
+                            <option>EL_SEIBO</option>
+                            <option>ELIAS_PINA</option>
+                            <option>ESPAILLAT</option>
+                            <option>HATO_MAYOR</option>
+                            <option>HERMANAS_MIRABAL</option>
+                            <option>INDEPENDENCIA</option>
+                            <option>LA_ALTAGRACIA</option>
+                            <option>LA_ROMANA</option>
+                            <option>LA_VEGA</option>
+                            <option>MARIA_TRINIDAD_SANCHEZ</option>
+                            <option>MONSENOR_NOUEL</option>
+                            <option>MONTE_CRISTI</option>
+                            <option>MONTE_PLATA</option>
+                            <option>PEDERNALES</option>
+                            <option>PERAVIA</option>
+                            <option>PUERTO_PLATA</option>
+                            <option>SAMANA</option>
+                            <option>SAN_CRISTOBAL</option>
+                            <option>SAN_JOSE_DE_OCOA</option>
+                            <option>SAN_JUAN</option>
+                            <option>SAN_PEDRO_DE_MACORIS</option>
+                            <option>SANCHEZ_RAMIREZ</option>
+                            <option>SANTIAGO</option>
+                            <option>SANTIAGO_RODRIGUEZ</option>
+                            <option>SANTO_DOMINGO</option>
+                            <option>VALVERDE</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="condicion">Condición *</label>
+                        <select id="condicion" required>
+                            <option value="">Selecciona</option>
+                            <option value="NUEVO">Nuevo</option>
+                            <option value="USADO">Usado</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="transmision">Transmisión</label>
+                        <select id="transmision">
+                            <option value="">No especificada</option>
+                            <option value="MANUAL">Manual</option>
+                            <option value="AUTOMATICA">Automática</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="combustible">Combustible</label>
+                        <select id="combustible">
+                            <option value="">No especificado</option>
+                            <option value="GASOLINA">Gasolina</option>
+                            <option value="DIESEL">Diésel</option>
+                            <option value="HIBRIDO">Híbrido</option>
+                            <option value="ELECTRICO">Eléctrico</option>
+                            <option value="GLP">GLP</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción</label>
+                    <textarea id="descripcion" maxlength="5000" rows="4"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Guardar vehículo</button>
+                <button type="button" id="btnCancelVehicle" class="btn btn-outline">Cancelar</button>
+            </form>
+            <p id="vehicleMessage" class="message"></p>
+        </section>
+
+        <section id="catalogo" class="catalog">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">NUESTRO CATÁLOGO</p>
+                    <h2>Vehículos disponibles</h2>
+                </div>
+                <button id="btnPublish" class="btn btn-primary hidden">+ Publicar vehículo</button>
+            </div>
+            <p id="catalogMessage" class="message"></p>
+            <div id="vehicleList" class="vehicle-grid"></div>
+        </section>
+
+        <section id="myVehicles" class="panel hidden">
+            <h2>Mis publicaciones recientes</h2>
+            <p>Los vehículos que registres aparecerán aquí durante esta sesión.</p>
+            <div id="myVehicleList" class="vehicle-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Vehículos RD. Compra y venta de vehículos en República Dominicana.</p>
+    </footer>
+
+    <script src="/app.js"></script>
+</body>
+</html>

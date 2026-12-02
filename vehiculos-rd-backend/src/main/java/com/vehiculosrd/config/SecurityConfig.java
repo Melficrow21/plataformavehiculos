@@ -46,6 +46,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+.requestMatchers("/", "/index.html", "/styles.css", "/app.js").permitAll()
                         // Auth publico
                         .requestMatchers("/api/auth/**").permitAll()
                         // Lectura publica del catalogo de vehiculos
